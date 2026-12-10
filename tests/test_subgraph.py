@@ -41,6 +41,17 @@ class TestSubgraph(unittest.TestCase):
         emb = subgraph.find_subgraph(c, b)
         verify_embedding(as_embedding(emb), c, b)
 
+    def test_threads(self):
+        # threads > 1 runs Glasgow's threaded search, whose threads sync on std::barrier
+        b = nx.complete_bipartite_graph(4, 4)
+        c = nx.cubical_graph()
+        emb = subgraph.find_subgraph(c, b, threads=2)
+        verify_embedding(as_embedding(emb), c, b)
+
+        # no solution; unlike K3, which Glasgow rejects before starting threads, C5 reaches the search
+        emb = subgraph.find_subgraph(nx.cycle_graph(5), b, threads=2)
+        self.assertEqual(emb, {})
+
     def test_as_embedding(self):
         b = nx.complete_bipartite_graph(4, 4)
         c = nx.cubical_graph()
