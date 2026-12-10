@@ -96,9 +96,9 @@ cdef extern from "glasgow-subgraph-solver/gss/formats/input_graph.hh" nogil:
     cdef cppclass InputGraph:
         InputGraph(int, bool, bool)
         void add_edge(int, int)
-        void add_directed_edge(int, int, string)
+        void add_directed_edge(int, int, string) except +
         void resize(int)
-        void set_vertex_label(int, string)
+        void set_vertex_label(int, string) except +
 
 cdef extern from "glasgow-subgraph-solver/gss/restarts.hh" namespace "gss" nogil:
     cdef cppclass RestartsSchedule:

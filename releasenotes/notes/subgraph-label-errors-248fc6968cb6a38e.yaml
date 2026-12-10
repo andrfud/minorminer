@@ -1,0 +1,3 @@
+---
+fixes:
+  - Raise an error instead of crashing when a ``subgraph.find_subgraph`` label contains whitespace or characters other than printable ASCII.
